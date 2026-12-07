@@ -13,16 +13,16 @@ const STEPS = [
   },
 ] as const;
 
-export default function AboutSection() {
+export default function HowItWorksSection() {
   return (
     <section
-      id="about"
-      aria-labelledby="about-heading"
+      id="how-it-works"
+      aria-labelledby="how-it-works-heading"
       className="scroll-mt-20 border-t border-black/10 bg-brand-blue-soft/50"
     >
       <div className="mx-auto w-full max-w-5xl px-4 py-12">
-        <h2 id="about-heading" className="text-center text-2xl font-semibold tracking-tight">
-          About
+        <h2 id="how-it-works-heading" className="text-center text-2xl font-semibold tracking-tight">
+          How it Works
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-center text-base leading-7 text-ink/70">
           Three simple steps. Clear for families, straightforward for students.

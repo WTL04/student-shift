@@ -87,16 +87,16 @@ export default function MissionSection() {
             Tell us what you need, from everyday help to personalized lessons,
             and get matched with a trusted college student.
           </p>
-          <div className="flex w-full max-w-md flex-col gap-3 sm:flex-row sm:justify-center">
+          <div className="flex w-full max-w-md flex-row justify-center gap-3">
             <a
               href="#top"
-              className="flex h-12 flex-1 items-center justify-center rounded-full bg-brand-yellow px-6 text-base font-semibold text-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none sm:px-8"
+              className="flex h-12 flex-1 items-center justify-center rounded-full bg-brand-yellow whitespace-nowrap px-4 text-base font-semibold text-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none sm:px-8"
             >
               Sign up
             </a>
             <a
               href="#top"
-              className="flex h-12 flex-1 items-center justify-center rounded-full border border-white/40 px-6 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none sm:px-8"
+              className="flex h-12 flex-1 items-center justify-center rounded-full border border-white/40 whitespace-nowrap px-4 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none sm:px-8"
             >
               Log In
             </a>
