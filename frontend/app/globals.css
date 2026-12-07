@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  /* Sampled from public/studentshift-logo.avif (deep blue + warm yellow) */
+  --color-brand-blue: #0606a0;
+  --color-brand-blue-dark: #000060;
+  --color-brand-blue-soft: #eef0ff;
+  --color-brand-yellow: #f5ad27;
+  --color-brand-yellow-soft: #fef3d8;
+  --color-ink: #15151f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Notch / gesture-bar safe areas for mobile */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
