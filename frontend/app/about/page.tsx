@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import SiteFooter from "../_components/SiteFooter";
+import AboutFooter from "../_pages/about/AboutFooter";
 import AboutPage from "../_pages/about/AboutPage";
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export default function AboutRoute() {
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <AboutPage />
-      <SiteFooter />
+      <AboutFooter />
     </div>
   );
 }
