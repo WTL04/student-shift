@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "StudentShift",
   description:
-    "StudentShift — Making Life Easier, One Student at a Time. Connecting individuals and families with trusted college students for everyday help and personalized lessons.",
+    "StudentShift: Making Life Easier, One Student at a Time. Connecting individuals and families with trusted college students for everyday help and personalized lessons.",
   icons: {
     icon: "/studentshift-logo.avif",
   },
