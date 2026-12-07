@@ -1,3 +1,40 @@
+function CheckIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M4.5 12.5l5 5 10-11" />
+    </svg>
+  );
+}
+
+const FAMILY_PROS = [
+  "Verified student profiles confirmed with school email and ID checks",
+  "Background checks add an extra layer of safety before anyone joins",
+  "Ratings and reviews from every completed service",
+  "Direct messaging to align on timing, scope, and expectations",
+  "Secure payments handled through StudentShift",
+  "Human support whenever you need it",
+] as const;
+
+const STUDENT_PROS = [
+  "Flexible gigs that fit around classes and exams",
+  "Clear requests with timing and scope spelled out up front",
+  "Direct messaging so there are never surprises",
+  "Secure and reliable payouts through the platform",
+  "Ratings that build your reputation for future gigs",
+  "Support whenever you need a hand",
+] as const;
+
 export default function MissionSection() {
   return (
     <>
@@ -14,20 +51,27 @@ export default function MissionSection() {
             Everyday support from people you can trust, plus meaningful work for students.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <article className="rounded-3xl bg-brand-blue p-6 text-white">
-              <h3 className="text-lg font-semibold">For individuals &amp; families</h3>
-              <p className="mt-1 leading-7 text-white/85">
-                Reliable help with everyday tasks and one-on-one lessons,
-                explained in plain language with timing, scope, and what to
-                expect up front.
-              </p>
+            <article className="rounded-3xl bg-brand-blue p-6 text-white sm:p-7">
+              <h3 className="text-lg font-semibold">For individuals and families</h3>
+              <ul className="mt-4 flex flex-col gap-3">
+                {FAMILY_PROS.map((pro) => (
+                  <li key={pro} className="flex items-start gap-3">
+                    <CheckIcon className="mt-1 shrink-0 text-brand-yellow" />
+                    <span className="leading-7 text-white/90">{pro}</span>
+                  </li>
+                ))}
+              </ul>
             </article>
-            <article className="rounded-3xl border-2 border-brand-yellow bg-brand-yellow-soft p-6">
+            <article className="rounded-3xl border-2 border-brand-yellow bg-brand-yellow-soft p-6 sm:p-7">
               <h3 className="text-lg font-semibold">For college students</h3>
-              <p className="mt-1 leading-7 text-ink/80">
-                Flexible, meaningful work that fits around classes. Help your
-                community, share what you know, and earn with confidence.
-              </p>
+              <ul className="mt-4 flex flex-col gap-3">
+                {STUDENT_PROS.map((pro) => (
+                  <li key={pro} className="flex items-start gap-3">
+                    <CheckIcon className="mt-1 shrink-0 text-brand-blue" />
+                    <span className="leading-7 text-ink/80">{pro}</span>
+                  </li>
+                ))}
+              </ul>
             </article>
           </div>
         </div>

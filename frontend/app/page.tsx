@@ -2,6 +2,7 @@ import SiteHeader from "./_components/SiteHeader";
 import AboutSection from "./_pages/AboutSection";
 import HeroSection from "./_pages/HeroSection";
 import MissionSection from "./_pages/MissionSection";
+import ServicesSection from "./_pages/ServicesSection";
 
 export default function Home() {
   return (
@@ -11,6 +12,7 @@ export default function Home() {
       <main className="flex flex-1 flex-col">
         <HeroSection />
         <AboutSection />
+        <ServicesSection />
         <MissionSection />
       </main>
 
