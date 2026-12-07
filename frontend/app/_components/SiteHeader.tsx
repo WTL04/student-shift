@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import AuthButtons from "./AuthButtons";
 import DesktopNav from "./DesktopNav";
@@ -13,7 +14,7 @@ export default function SiteHeader() {
   return (
     <header className="safe-top sticky top-0 z-50 border-b border-black/10 bg-white/95 backdrop-blur">
       <div className="relative mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-4">
-        <a href="#top" className="flex items-center gap-2" aria-label="StudentShift home">
+        <Link href="/" className="flex items-center gap-2" aria-label="StudentShift home">
           <Image
             src="/studentshift-logo.avif"
             alt="StudentShift logo"
@@ -22,7 +23,7 @@ export default function SiteHeader() {
             priority
           />
           <span className="text-lg font-semibold tracking-tight">StudentShift</span>
-        </a>
+        </Link>
 
         <DesktopNav />
         <AuthButtons variant="desktop" />

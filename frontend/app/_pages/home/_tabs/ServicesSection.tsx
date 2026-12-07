@@ -1,4 +1,4 @@
-import ServiceCard from "../_components/ServiceCard";
+import ServiceCard from "../../../_components/ServiceCard";
 
 function LaptopIcon() {
   return (

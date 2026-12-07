@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import AuthButtons from "./AuthButtons";
 import { NAV_ITEMS } from "./nav-items";
 
@@ -17,13 +18,13 @@ export default function MobileMenu({ onNavigate }: MobileMenuProps) {
       <ul className="flex flex-col">
         {NAV_ITEMS.map((item) => (
           <li key={item.href}>
-            <a
+            <Link
               href={item.href}
               onClick={onNavigate}
               className="flex min-h-[52px] items-center rounded-xl px-3 text-lg font-medium transition-colors hover:bg-brand-blue-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
               {item.label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
