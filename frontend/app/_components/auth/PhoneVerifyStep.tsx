@@ -33,6 +33,7 @@ export default function PhoneVerifyStep({
     setError(null);
     setSubmitting(true);
     try {
+      // TODO: api call
       await verifyPhoneCode(phoneDisplay, code);
       onVerified();
     } catch {
@@ -46,6 +47,7 @@ export default function PhoneVerifyStep({
     setServerError(null);
     setResending(true);
     try {
+      // TODO: api call
       await resendPhoneCode(phoneDisplay);
     } catch {
       setServerError("Something went wrong. Try again.");

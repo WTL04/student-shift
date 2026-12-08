@@ -30,6 +30,7 @@ export default function LoginForm() {
     setServerError(null);
     setSubmitting(true);
     try {
+      // TODO: api call
       await sendLoginLink({ role, email: email.trim() });
       setSubmitted(true);
     } catch {

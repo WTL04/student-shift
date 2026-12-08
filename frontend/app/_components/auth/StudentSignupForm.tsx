@@ -51,6 +51,7 @@ export default function StudentSignupForm() {
     setServerError(null);
     setSubmitting(true);
     try {
+      // TODO: api call
       await submitStudentSignup(input);
       setStep("check-inbox");
     } catch {
