@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import AboutFooter from "../_pages/about/AboutFooter";
-import AboutPage from "../_pages/about/AboutPage";
+import AboutFooter from "../_components/about/AboutFooter";
+import AboutPage from "../_components/about/AboutPage";
 
 export const metadata: Metadata = {
   title: "About Us | StudentShift",

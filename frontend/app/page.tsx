@@ -1,8 +1,8 @@
 import SiteFooter from "./_components/SiteFooter";
-import HowItWorksSection from "./_pages/home/_tabs/HowItWorksSection";
-import HeroSection from "./_pages/home/_tabs/HeroSection";
-import MissionSection from "./_pages/home/_tabs/MissionSection";
-import ServicesSection from "./_pages/home/_tabs/ServicesSection";
+import HeroSection from "./_components/home/HeroSection";
+import HowItWorksSection from "./_components/home/HowItWorksSection";
+import MissionSection from "./_components/home/MissionSection";
+import ServicesSection from "./_components/home/ServicesSection";
 
 export default function Home() {
   return (
