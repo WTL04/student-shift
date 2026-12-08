@@ -27,6 +27,7 @@ export default function CheckInboxStep({ email, onBack }: CheckInboxStepProps) {
         onResend={async () => {
           setResendError(null);
           try {
+            // TODO: api call
             await resendEmailLink(email);
           } catch {
             setResendError("Something went wrong. Try again.");
