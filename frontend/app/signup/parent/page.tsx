@@ -6,14 +6,14 @@ import ParentSignupForm from "../../_components/auth/ParentSignupForm";
 export const metadata: Metadata = {
   title: "Parent sign up | StudentShift",
   description:
-    "Parents join StudentShift with email and phone verification. Home and family details come later, at booking.",
+    "Parents join StudentShift with email verification. Home and family details come later, at booking.",
 };
 
 export default function ParentSignupRoute() {
   return (
     <AuthShell
       title="Sign up as a parent"
-      subtitle="Email and phone verification only. Home and family details come later, at booking."
+      subtitle="Email verification only. Home and family details come later, at booking."
     >
       <ParentSignupForm />
       <p className="mt-6 text-center text-base text-stone-600">

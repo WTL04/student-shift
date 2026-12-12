@@ -6,7 +6,7 @@ import RoleCard from "../_components/auth/RoleCard";
 export const metadata: Metadata = {
   title: "Sign up | StudentShift",
   description:
-    "Join StudentShift as a student or a parent. Verified school emails and phone confirmation keep the community safe.",
+    "Join StudentShift as a student or a parent. Verified emails keep the community safe.",
 };
 
 export default function SignupRoute() {

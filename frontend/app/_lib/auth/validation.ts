@@ -47,14 +47,6 @@ export function validateDateOfBirth(dob: string): string | undefined {
   return undefined;
 }
 
-export function validatePhone(phone: string): string | undefined {
-  const digits = phone.replace(/\D/g, "");
-  if (!digits) return "Please enter your mobile phone number.";
-  if (digits.length < 7 || digits.length > 15)
-    return "Please enter a valid mobile phone number.";
-  return undefined;
-}
-
 export function validateZipCode(zip: string): string | undefined {
   if (!zip.trim()) return "Please enter your ZIP code.";
   if (!/^\d{5}(-\d{4})?$/.test(zip.trim()))
@@ -72,8 +64,6 @@ export function validateStudentSignup(
   if (email) errors.schoolEmail = email;
   const dob = validateDateOfBirth(input.dateOfBirth);
   if (dob) errors.dateOfBirth = dob;
-  const phone = validatePhone(input.phone);
-  if (phone) errors.phone = phone;
   if (!input.over18) errors.over18 = "Please confirm you are 18 or older.";
   return errors;
 }
@@ -86,8 +76,6 @@ export function validateParentSignup(
   if (name) errors.fullName = name;
   const email = validateEmail(input.email);
   if (email) errors.email = email;
-  const phone = validatePhone(input.phone);
-  if (phone) errors.phone = phone;
   const zip = validateZipCode(input.zipCode);
   if (zip) errors.zipCode = zip;
   return errors;

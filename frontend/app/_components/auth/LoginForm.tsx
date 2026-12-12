@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import { sendLoginLink } from "@/app/_lib/auth/api";
-import type { Role } from "@/app/_lib/auth/types";
+import { sendEmailLoginLink } from "@/app/_lib/auth/emailAuth";
+import type { LoginStep, Role } from "@/app/_lib/auth/types";
 import { validateEduEmail, validateEmail } from "@/app/_lib/auth/validation";
 import CheckInboxStep from "./CheckInboxStep";
 import FormErrorBanner from "./FormErrorBanner";
@@ -14,12 +13,16 @@ export default function LoginForm() {
   const [role, setRole] = useState<Role>("student");
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | undefined>(undefined);
-  const [submitted, setSubmitted] = useState(false);
+  const [step, setStep] = useState<LoginStep>("form");
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
   function validateCurrent(value: string, currentRole: Role): string | undefined {
     return currentRole === "student" ? validateEduEmail(value) : validateEmail(value);
+  }
+
+  async function sendCurrentEmailLink() {
+    await sendEmailLoginLink(email.trim());
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -30,19 +33,26 @@ export default function LoginForm() {
     setServerError(null);
     setSubmitting(true);
     try {
-      // TODO: api call
-      await sendLoginLink({ role, email: email.trim() });
-      setSubmitted(true);
-    } catch {
-      setServerError("Something went wrong. Try again.");
+      await sendCurrentEmailLink();
+      setStep("check-inbox");
+    } catch (submitError) {
+      setServerError(
+        submitError instanceof Error
+          ? submitError.message
+          : "Something went wrong. Try again.",
+      );
     } finally {
       setSubmitting(false);
     }
   }
 
-  if (submitted) {
+  if (step === "check-inbox") {
     return (
-      <CheckInboxStep email={email.trim()} onBack={() => setSubmitted(false)} />
+      <CheckInboxStep
+        userEmail={email.trim()}
+        onBack={() => setStep("form")}
+        onResend={sendCurrentEmailLink}
+      />
     );
   }
 
@@ -78,7 +88,6 @@ export default function LoginForm() {
                   onChange={() => {
                     setRole(r);
                     setError(validateCurrent(email, r) && email ? validateCurrent(email, r) : undefined);
-                    // Keep typed input; only re-validate if an error is showing.
                   }}
                   className="sr-only"
                 />
@@ -129,16 +138,6 @@ export default function LoginForm() {
       )}
 
       <SubmitButton loading={submitting}>Send me a login link</SubmitButton>
-
-      <p className="text-center text-base text-stone-600">
-        New here?{" "}
-        <Link
-          href="/signup"
-          className="font-semibold text-brand-blue-dark underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue-dark"
-        >
-          Create an account
-        </Link>
-      </p>
     </form>
   );
 }

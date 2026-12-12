@@ -4,6 +4,7 @@ interface AuthShellProps {
   title: string;
   subtitle?: string;
   trustLine?: string;
+  titleCentered?: boolean;
   children: ReactNode;
 }
 
@@ -15,13 +16,18 @@ export default function AuthShell({
   title,
   subtitle,
   trustLine,
+  titleCentered = false,
   children,
 }: AuthShellProps) {
   return (
     <div className="flex flex-1 flex-col bg-stone-50">
       <main className="safe-bottom mx-auto flex w-full max-w-md flex-1 flex-col px-4 py-8 sm:justify-center sm:py-12">
         <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-          <h1 className="text-2xl font-semibold tracking-tight text-stone-900">
+          <h1
+            className={`text-2xl font-semibold tracking-tight text-stone-900 ${
+              titleCentered ? "text-center" : ""
+            }`}
+          >
             {title}
           </h1>
           {subtitle ? (
