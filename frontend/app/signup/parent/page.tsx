@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AuthShell from "../../_components/auth/AuthShell";
-import ParentSignupForm from "../../_components/auth/ParentSignupForm";
+import SchoolSignInButton from "../../_components/auth/SchoolSignInButton";
 
 export const metadata: Metadata = {
   title: "Parent sign up | StudentShift",
   description:
-    "Parents join StudentShift with email verification. Home and family details come later, at booking.",
+    "Parents join StudentShift with their email account. Home and family details come later, at booking.",
 };
 
 export default function ParentSignupRoute() {
   return (
     <AuthShell
       title="Sign up as a parent"
-      subtitle="Email verification only. Home and family details come later, at booking."
+      subtitle="One way in: your account."
+      trustLine="Verified accounts keep the community safe."
     >
-      <ParentSignupForm />
+      <SchoolSignInButton
+        label="Continue with your account"
+        nextPath="/parent"
+      />
       <p className="mt-6 text-center text-base text-stone-600">
         Already have an account?{" "}
         <Link
