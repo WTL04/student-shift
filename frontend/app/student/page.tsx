@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import CompleteStudentProfileForm from "../_components/auth/CompleteStudentProfileForm";
-import { validateStudentProfile } from "../_lib/auth/validation";
+import {
+  latestAllowedDateOfBirth,
+  validateStudentProfile,
+} from "../_lib/auth/validation";
+import {
+  readStudentProfileInputFromDatabaseRows,
+  type ProfileDatabaseRow,
+  type StudentProfileDatabaseRow,
+} from "../_lib/profile/studentProfile";
 import { createSupabaseServerClient } from "../_lib/supabase/server";
 
 export const instant = false;
@@ -21,16 +29,42 @@ export default async function StudentDashboardRoute() {
   if (userMetadata.role !== "student") {
     redirect(
       "/login?auth_error=" +
-        encodeURIComponent("Choose whether you are signing in as a student or a parent."),
+      encodeURIComponent("Choose whether you are signing in as a student or a parent."),
     );
   }
   const fullName =
     typeof userMetadata.full_name === "string" ? userMetadata.full_name : "";
   const schoolEmail = data.user.email ?? "";
-  const profileErrors = validateStudentProfile({
-    dateOfBirth: typeof userMetadata.date_of_birth === "string" ? userMetadata.date_of_birth : "",
-  });
-  if (profileErrors.dateOfBirth) {
+
+  const { data: profileRow, error: profileReadError } = await supabaseServerClient
+    .from("profiles")
+    .select("first_name, last_name, date_of_birth, phone")
+    .eq("id", data.user.id)
+    .maybeSingle();
+  if (profileReadError) {
+    throw new Error(`Could not load profile: ${profileReadError.message}`);
+  }
+
+  const { data: studentProfileRow, error: studentProfileReadError } =
+    await supabaseServerClient
+      .from("student_profiles")
+      .select("major, grad_year, bio, vehicles, tools")
+      .eq("user_id", data.user.id)
+      .maybeSingle();
+  if (studentProfileReadError) {
+    throw new Error(
+      `Could not load student profile: ${studentProfileReadError.message}`,
+    );
+  }
+
+  const studentProfileInput = readStudentProfileInputFromDatabaseRows(
+    profileRow as ProfileDatabaseRow | null,
+    studentProfileRow as StudentProfileDatabaseRow | null,
+  );
+  const studentProfileErrors = validateStudentProfile(studentProfileInput);
+  const studentProfileIsComplete = Object.keys(studentProfileErrors).length === 0;
+  const maximumDateOfBirth = latestAllowedDateOfBirth();
+  if (!studentProfileIsComplete) {
     return (
       <div className="flex flex-1 flex-col bg-stone-50">
         <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 py-8 sm:py-12">
@@ -38,7 +72,12 @@ export default async function StudentDashboardRoute() {
             Finish your profile
           </h1>
           <div className="mt-6">
-            <CompleteStudentProfileForm fullName={fullName} schoolEmail={schoolEmail} />
+            <CompleteStudentProfileForm
+              fullName={fullName}
+              schoolEmail={schoolEmail}
+              initialProfile={studentProfileInput}
+              maximumDateOfBirth={maximumDateOfBirth}
+            />
           </div>
         </main>
       </div>

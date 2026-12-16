@@ -1,7 +1,9 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { io } from "next/cache";
 
 export async function createSupabaseServerClient() {
+  await io();
   const supabasePublicID = process.env.NEXT_PUBLIC_SUPABASE_PUBLIC_ID;
   const supabasePublicKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLIC_KEY;
   if (!supabasePublicID || !supabasePublicKey) {
