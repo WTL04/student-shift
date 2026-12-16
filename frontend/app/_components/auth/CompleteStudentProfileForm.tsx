@@ -26,6 +26,7 @@ interface CompleteStudentProfileFormProps {
   schoolEmail: string;
   initialProfile?: StudentProfileInput;
   maximumDateOfBirth: string;
+  saveSuccessRedirectPath?: string;
 }
 
 function formatProfileSaveError(saveError: unknown): string {
@@ -51,6 +52,7 @@ export default function CompleteStudentProfileForm({
   schoolEmail,
   initialProfile,
   maximumDateOfBirth,
+  saveSuccessRedirectPath,
 }: CompleteStudentProfileFormProps) {
   const router = useRouter();
   const [profileInput, setProfileInput] = useState<StudentProfileInput>(
@@ -131,7 +133,11 @@ export default function CompleteStudentProfileForm({
       if (studentProfileSaveError) throw studentProfileSaveError;
 
       setSaved(true);
-      router.refresh();
+      if (saveSuccessRedirectPath) {
+        router.replace(saveSuccessRedirectPath);
+      } else {
+        router.refresh();
+      }
     } catch (saveError) {
       console.error("Student profile save failed", saveError);
       setServerError(

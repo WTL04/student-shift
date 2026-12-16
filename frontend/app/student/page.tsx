@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import Link from "next/link";
 import CompleteStudentProfileForm from "../_components/auth/CompleteStudentProfileForm";
+import { requireStudentSession } from "../_lib/auth/studentSession";
 import {
   latestAllowedDateOfBirth,
   validateStudentProfile,
 } from "../_lib/auth/validation";
 import {
+  loadStudentProfileRows,
   readStudentProfileInputFromDatabaseRows,
-  type ProfileDatabaseRow,
-  type StudentProfileDatabaseRow,
 } from "../_lib/profile/studentProfile";
-import { createSupabaseServerClient } from "../_lib/supabase/server";
 
 export const instant = false;
 
@@ -20,46 +19,19 @@ export const metadata: Metadata = {
 };
 
 export default async function StudentDashboardRoute() {
-  const supabaseServerClient = await createSupabaseServerClient();
-  const { data } = await supabaseServerClient.auth.getUser();
-  if (!data.user) redirect("/login");
+  const { supabaseServerClient, user, userMetadata } = await requireStudentSession();
 
-  const userMetadata = data.user.user_metadata ?? {};
-  if (userMetadata.role === "parent") redirect("/parent");
-  if (userMetadata.role !== "student") {
-    redirect(
-      "/login?auth_error=" +
-      encodeURIComponent("Choose whether you are signing in as a student or a parent."),
-    );
-  }
   const fullName =
     typeof userMetadata.full_name === "string" ? userMetadata.full_name : "";
-  const schoolEmail = data.user.email ?? "";
+  const schoolEmail = user.email ?? "";
 
-  const { data: profileRow, error: profileReadError } = await supabaseServerClient
-    .from("profiles")
-    .select("first_name, last_name, date_of_birth, phone")
-    .eq("id", data.user.id)
-    .maybeSingle();
-  if (profileReadError) {
-    throw new Error(`Could not load profile: ${profileReadError.message}`);
-  }
-
-  const { data: studentProfileRow, error: studentProfileReadError } =
-    await supabaseServerClient
-      .from("student_profiles")
-      .select("major, grad_year, bio, vehicles, tools")
-      .eq("user_id", data.user.id)
-      .maybeSingle();
-  if (studentProfileReadError) {
-    throw new Error(
-      `Could not load student profile: ${studentProfileReadError.message}`,
-    );
-  }
-
+  const { profileRow, studentProfileRow } = await loadStudentProfileRows(
+    supabaseServerClient,
+    user.id,
+  );
   const studentProfileInput = readStudentProfileInputFromDatabaseRows(
-    profileRow as ProfileDatabaseRow | null,
-    studentProfileRow as StudentProfileDatabaseRow | null,
+    profileRow,
+    studentProfileRow,
   );
   const studentProfileErrors = validateStudentProfile(studentProfileInput);
   const studentProfileIsComplete = Object.keys(studentProfileErrors).length === 0;
@@ -93,6 +65,12 @@ export default async function StudentDashboardRoute() {
         <p className="mt-2 text-base leading-7 text-stone-600">
           Available gigs will appear here.
         </p>
+        <Link
+          href="/student/profile"
+          className="mt-6 inline-flex h-12 items-center justify-center rounded-xl border border-stone-300 bg-white px-4 text-base font-semibold text-stone-900 transition-colors hover:border-stone-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue-dark"
+        >
+          View profile
+        </Link>
       </main>
     </div>
   );

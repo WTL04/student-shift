@@ -1,3 +1,4 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import type { StudentProfileInput, VehicleType } from "@/app/_lib/auth/types";
 import { STUDENT_VEHICLE_TYPES } from "@/app/_lib/auth/types";
 
@@ -14,6 +15,41 @@ export interface StudentProfileDatabaseRow {
   bio: string | null;
   vehicles: VehicleType[] | null;
   tools: string | null;
+  tasker_since: string | null;
+}
+
+export async function loadStudentProfileRows(
+  supabaseServerClient: SupabaseClient,
+  userId: string,
+): Promise<{
+  profileRow: ProfileDatabaseRow | null;
+  studentProfileRow: StudentProfileDatabaseRow | null;
+}> {
+  const { data: profileRow, error: profileReadError } = await supabaseServerClient
+    .from("profiles")
+    .select("first_name, last_name, date_of_birth, phone")
+    .eq("id", userId)
+    .maybeSingle();
+  if (profileReadError) {
+    throw new Error(`Could not load profile: ${profileReadError.message}`);
+  }
+
+  const { data: studentProfileRow, error: studentProfileReadError } =
+    await supabaseServerClient
+      .from("student_profiles")
+      .select("major, grad_year, bio, vehicles, tools, tasker_since")
+      .eq("user_id", userId)
+      .maybeSingle();
+  if (studentProfileReadError) {
+    throw new Error(
+      `Could not load student profile: ${studentProfileReadError.message}`,
+    );
+  }
+
+  return {
+    profileRow: (profileRow as ProfileDatabaseRow | null) ?? null,
+    studentProfileRow: (studentProfileRow as StudentProfileDatabaseRow | null) ?? null,
+  };
 }
 
 export function createEmptyStudentProfileInput(): StudentProfileInput {
