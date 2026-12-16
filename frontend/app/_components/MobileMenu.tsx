@@ -2,13 +2,19 @@
 
 import Link from "next/link";
 import AuthButtons from "./AuthButtons";
-import { NAV_ITEMS } from "./nav-items";
+import type { NavItem } from "./nav-items";
 
 type MobileMenuProps = {
+  items: readonly NavItem[];
+  showAuthButtons: boolean;
   onNavigate: () => void;
 };
 
-export default function MobileMenu({ onNavigate }: MobileMenuProps) {
+export default function MobileMenu({
+  items,
+  showAuthButtons,
+  onNavigate,
+}: MobileMenuProps) {
   return (
     <nav
       id="mobile-nav"
@@ -16,8 +22,8 @@ export default function MobileMenu({ onNavigate }: MobileMenuProps) {
       className="safe-bottom border-t border-black/10 bg-white px-4 pb-6 pt-2 md:hidden"
     >
       <ul className="flex flex-col">
-        {NAV_ITEMS.map((item) => (
-          <li key={item.href}>
+        {items.map((item) => (
+          <li key={item.label}>
             <Link
               href={item.href}
               onClick={onNavigate}
@@ -28,7 +34,9 @@ export default function MobileMenu({ onNavigate }: MobileMenuProps) {
           </li>
         ))}
       </ul>
-      <AuthButtons variant="mobile" onNavigate={onNavigate} />
+      {showAuthButtons ? (
+        <AuthButtons variant="mobile" onNavigate={onNavigate} />
+      ) : null}
     </nav>
   );
 }
