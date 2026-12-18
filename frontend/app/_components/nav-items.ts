@@ -14,8 +14,8 @@ export const PUBLIC_NAV_ITEMS: readonly NavItem[] = [
 ] as const;
 
 export const STUDENT_NAV_ITEMS: readonly NavItem[] = [
-  { label: "My Tasks", href: "/student" },
-  { label: "Schedule", href: "/student" },
+  { label: "My Services", href: "/student/services" },
+  { label: "Bookings", href: "/student" },
   { label: "Stats", href: "/student" },
   { label: "Messages", href: "/student" },
   { label: "Profile", href: "/student/profile" },

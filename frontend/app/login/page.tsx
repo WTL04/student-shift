@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import AuthShell from "../_components/auth/AuthShell";
 import LoginForm from "../_components/auth/LoginForm";
-import { createSupabaseServerClient } from "../_lib/supabase/server";
+import { getServerAuthState } from "../_lib/auth/serverAuth";
 
 export const instant = false;
 
@@ -29,9 +29,8 @@ export default async function LoginRoute({
 }: {
   searchParams: Promise<{ auth_error?: string }>;
 }) {
-  const supabaseServerClient = await createSupabaseServerClient();
-  const { data } = await supabaseServerClient.auth.getUser();
-  const signedInRole = data.user?.user_metadata?.role;
+  const { userMetadata } = await getServerAuthState();
+  const signedInRole = userMetadata.role;
   if (signedInRole === "student") redirect("/student");
   if (signedInRole === "parent") redirect("/parent");
 

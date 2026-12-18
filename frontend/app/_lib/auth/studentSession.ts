@@ -1,12 +1,10 @@
 import { redirect } from "next/navigation";
-import { createSupabaseServerClient } from "../supabase/server";
+import { getServerAuthState } from "./serverAuth";
 
 export async function requireStudentSession() {
-  const supabaseServerClient = await createSupabaseServerClient();
-  const { data } = await supabaseServerClient.auth.getUser();
-  if (!data.user) redirect("/login");
+  const { supabaseServerClient, user, userMetadata } = await getServerAuthState();
+  if (!user) redirect("/login");
 
-  const userMetadata = data.user.user_metadata ?? {};
   if (userMetadata.role === "parent") redirect("/parent");
   if (userMetadata.role !== "student") {
     redirect(
@@ -15,5 +13,5 @@ export async function requireStudentSession() {
     );
   }
 
-  return { supabaseServerClient, user: data.user, userMetadata };
+  return { supabaseServerClient, user, userMetadata };
 }

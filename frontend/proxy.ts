@@ -21,7 +21,7 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  await supabaseServerClient.auth.getUser();
+  await supabaseServerClient.auth.getClaims();
 
   return response;
 }

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import CompleteParentProfileForm from "../_components/auth/CompleteParentProfileForm";
+import { getServerAuthState } from "../_lib/auth/serverAuth";
 import { validateParentProfile } from "../_lib/auth/validation";
-import { createSupabaseServerClient } from "../_lib/supabase/server";
 
 export const instant = false;
 
@@ -12,11 +12,9 @@ export const metadata: Metadata = {
 };
 
 export default async function ParentDashboardRoute() {
-  const supabaseServerClient = await createSupabaseServerClient();
-  const { data } = await supabaseServerClient.auth.getUser();
-  if (!data.user) redirect("/login");
+  const { user, userMetadata } = await getServerAuthState();
+  if (!user) redirect("/login");
 
-  const userMetadata = data.user.user_metadata ?? {};
   if (userMetadata.role === "student") redirect("/student");
   if (userMetadata.role !== "parent") {
     redirect(
@@ -26,7 +24,7 @@ export default async function ParentDashboardRoute() {
   }
   const fullName =
     typeof userMetadata.full_name === "string" ? userMetadata.full_name : "";
-  const userEmail = data.user.email ?? "";
+  const userEmail = user.email ?? "";
   const profileErrors = validateParentProfile({
     zipCode: typeof userMetadata.zip_code === "string" ? userMetadata.zip_code : "",
   });

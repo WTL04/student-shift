@@ -65,12 +65,20 @@ export default async function StudentDashboardRoute() {
         <p className="mt-2 text-base leading-7 text-stone-600">
           Available gigs will appear here.
         </p>
-        <Link
-          href="/student/profile"
-          className="mt-6 inline-flex h-12 items-center justify-center rounded-xl border border-stone-300 bg-white px-4 text-base font-semibold text-stone-900 transition-colors hover:border-stone-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue-dark"
-        >
-          View profile
-        </Link>
+        <div className="mt-6 flex flex-col gap-3">
+          <Link
+            href="/student/services"
+            className="inline-flex h-12 items-center justify-center rounded-xl bg-brand-blue px-4 text-base font-semibold text-white transition-colors hover:bg-brand-blue-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+          >
+            Manage services
+          </Link>
+          <Link
+            href="/student/profile"
+            className="inline-flex h-12 items-center justify-center rounded-xl border border-stone-300 bg-white px-4 text-base font-semibold text-stone-900 transition-colors hover:border-stone-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue-dark"
+          >
+            View profile
+          </Link>
+        </div>
       </main>
     </div>
   );
