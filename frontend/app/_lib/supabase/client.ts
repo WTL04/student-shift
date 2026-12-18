@@ -1,11 +1,6 @@
 import { createBrowserClient } from "@supabase/ssr";
+import { readSupabasePublicConfig } from "./config";
 
-const supabasePublicID = process.env.NEXT_PUBLIC_SUPABASE_PUBLIC_ID;
-const supabasePublicKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLIC_KEY;
-const supabaseProjectUrl = `https://${supabasePublicID}.supabase.co`;
+const { supabaseUrl, supabasePublicKey } = readSupabasePublicConfig();
 
-if (!supabasePublicID || !supabasePublicKey) {
-  throw new Error("Missing NEXT_PUBLIC_SUPABASE_PUBLIC_ID / NEXT_PUBLIC_SUPABASE_PUBLIC_KEY");
-}
-
-export const supabaseBrowserClient = createBrowserClient(supabaseProjectUrl, supabasePublicKey);
+export const supabaseBrowserClient = createBrowserClient(supabaseUrl, supabasePublicKey);
