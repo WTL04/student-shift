@@ -54,7 +54,7 @@ export default function AboutPage() {
           </div>
           <div className="mt-8 flex justify-center">
             <Link
-              href="/#signup"
+              href="/signup"
               className="flex h-12 items-center justify-center whitespace-nowrap rounded-full bg-brand-blue px-8 text-base font-semibold text-white transition-colors hover:bg-brand-blue-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
               Get started
